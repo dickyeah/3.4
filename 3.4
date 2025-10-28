@@ -1,0 +1,43 @@
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# --- Definisikan Konstanta ---
+omega_n = 20.0 # rad/s
+
+# --- Definisikan Array Waktu ---
+# Time array dari 0.1 sampai 5.0 dengan step 0.1
+t = np.arange(0.1, 5.1, 0.1)
+
+# --- Suku Respon Paksa (Resonansi) ---
+# Berdasarkan perhitungan Anda: (delta_st * w_n * t / 2) * sin(w*t) = t * sin(20*t)
+forced_response = t * np.sin(omega_n * t)
+
+# --- Kasus 3.4 a: x0 = 0.1 m, xdot0 = 0 m/s ---
+# A1 = 0.1, A2 = 0
+x_a = 0.1 * np.cos(omega_n * t) + forced_response
+
+# --- Kasus 3.4 b: x0 = 0 m, xdot0 = 10 m/s ---
+# A1 = 0, A2 = 0.5
+x_b = 0.5 * np.sin(omega_n * t) + forced_response
+
+# --- Kasus 3.4 c: x0 = 0.1 m, xdot0 = 10 m/s ---
+# A1 = 0.1, A2 = 0.5
+x_c = 0.1 * np.cos(omega_n * t) + 0.5 * np.sin(omega_n * t) + forced_response
+
+# --- Plotting Hasil ---
+plt.figure(figsize=(12, 6))
+
+plt.plot(t, x_a, label='3.4 a: $x_0=0.1, \\dot{x}_0=0$')
+plt.plot(t, x_b, label='3.4 b: $x_0=0, \\dot{x}_0=10$')
+plt.plot(t, x_c, label='3.4 c: $x_0=0.1, \\dot{x}_0=10$')
+
+plt.title('Respon Total Sistem Pegas-Massa pada Resonansi ($\omega = \omega_n = 20$ rad/s)')
+plt.xlabel('Waktu $t$ (s)')
+plt.ylabel('Perpindahan $x(t)$ (m)')
+plt.grid(True, linestyle='--')
+plt.legend(loc='upper left')
+plt.tight_layout()
+
+# Perintah untuk MENAMPILKAN plot di jendela terpisah/inline
+plt.show()
